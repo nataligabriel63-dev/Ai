@@ -1,23 +1,20 @@
 # Pasta APK — CineForge Studio (Android)
 
-Esta pasta contém toda a configuração necessária para empacotar e compilar o **CineForge Studio** como aplicativo Android (`.apk`), além da instalação direta via PWA já habilitada no aplicativo.
+Esta pasta e o workflow em `.github/workflows/build-apk.yml` já estão prontos para compilar o **CineForge Studio** como arquivo `.apk` Android automaticamente assim que você enviar este repositório para o GitHub.
 
-## Opção 1: Instalação Direta no Celular (Sem Play Store, Sem PC)
-O CineForge Studio já está configurado como aplicativo instalável (PWA Standalone):
-1. Abra a URL do aplicativo no **Google Chrome** do Android.
-2. Toque no botão **Instalar App** no cabeçalho superior (ou menu `⋮` → **Adicionar à tela inicial / Instalar aplicativo**).
-3. O aplicativo é instalado diretamente na tela inicial em modo tela cheia, com ícone próprio e sem barra de navegador.
+## Opção 1: Gerar e Baixar o `.apk` Automaticamente pelo GitHub (Recomendado)
+1. Envie o projeto para o seu repositório no **GitHub** (branches `main` ou `master`).
+2. O GitHub Actions executará automaticamente o workflow **Build CineForge Android APK** (`.github/workflows/build-apk.yml`).
+3. Abra a aba **Actions** no seu repositório, clique na execução concluída e baixe o arquivo **`CineForge-Studio-APK`** (`CineForge-Studio.apk`).
+4. Transfira o `.apk` para o celular Android e instale diretamente.
 
-## Opção 2: Gerar o Arquivo `.apk` Binário (Local com Android Studio / JDK 17)
-Este servidor web não possui o Android SDK/Java instalado para compilar o binário `.apk` diretamente aqui, mas todos os manifestos estão prontos nesta pasta:
+## Opção 2: Instalação Direta no Celular via Navegador (Sem Play Store)
+1. Abra o link do aplicativo no **Google Chrome** do Android.
+2. Toque em **Instalar App / Baixar App / APK** no cabeçalho superior (ou menu `⋮` → **Instalar aplicativo**).
 
-1. Baixe esta pasta usando o botão **Baixar Pasta APK (.zip)** dentro do aplicativo.
-2. Em um computador com **Node.js 18+**, **Java JDK 17+** e **Android SDK**:
-   ```bash
-   chmod +x APK/build-apk.sh
-   ./APK/build-apk.sh
-   ```
-3. O script gera automaticamente o arquivo `.apk` instalável via Capacitor (`assembleDebug` / `assembleRelease`) ou Bubblewrap TWA (`APK/android-twa/twa-manifest.json`).
-
-## Opção 3: Compilar o `.apk` na Nuvem via GitHub Actions (Grátis)
-Copie `APK/github-build-apk.yml` para `.github/workflows/build-apk.yml` no seu repositório GitHub. Ao executar o workflow, o GitHub gera e disponibiliza `CineForge-Studio-APK` (`app-debug.apk`) para download direto.
+## Opção 3: Compilar Localmente com Android SDK / JDK 17
+```bash
+chmod +x APK/build-apk.sh
+./APK/build-apk.sh
+```
+O arquivo final será salvo em `APK/CineForge-Studio.apk`.

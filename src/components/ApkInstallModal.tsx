@@ -113,12 +113,12 @@ export const ApkInstallModal: React.FC<ApkInstallModalProps> = ({ open, onClose 
               <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
               <div className="space-y-1 leading-relaxed">
                 <p>
-                  Este ambiente em nuvem não inclui Java JDK / Android SDK para compilar o binário{' '}
-                  <span className="font-mono">.apk</span> diretamente aqui. Para gerar o{' '}
-                  <span className="font-mono">.apk</span> em qualquer PC com Android SDK, execute{' '}
-                  <span className="font-mono text-zinc-200">./APK/build-apk.sh</span> ou ative o
-                  workflow <span className="font-mono text-zinc-200">APK/github-build-apk.yml</span>{' '}
-                  no GitHub.
+                  Ao publicar este projeto no GitHub, o workflow{' '}
+                  <span className="font-mono text-zinc-200">.github/workflows/build-apk.yml</span>{' '}
+                  compila automaticamente o arquivo{' '}
+                  <span className="font-mono text-zinc-200">CineForge-Studio.apk</span> na aba{' '}
+                  <span className="font-semibold text-zinc-200">Actions</span>. No PC com Android
+                  SDK, execute <span className="font-mono text-zinc-200">./APK/build-apk.sh</span>.
                 </p>
               </div>
             </div>

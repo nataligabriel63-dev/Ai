@@ -17,16 +17,21 @@ if command -v bubblewrap >/dev/null 2>&1; then
   exit 0
 fi
 
-echo "Bubblewrap não encontrado. Iniciando build via Capacitor Android..."
+echo "Iniciando build via Capacitor Android..."
 cd "$(dirname "$0")/.."
+npm install
 npm run build
+npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+
+node -e 'const fs=require("fs"); const cfg=JSON.parse(fs.readFileSync("APK/capacitor.config.json","utf8")); cfg.webDir="dist"; fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg,null,2));'
 
 if [ ! -d "android" ]; then
-  npx --yes @capacitor/cli add android
+  npx cap add android
 fi
 
-npx --yes @capacitor/cli sync android
+npx cap sync android
 cd android
-./gradlew assembleRelease || ./gradlew assembleDebug
+./gradlew assembleDebug
+cp app/build/outputs/apk/debug/app-debug.apk ../APK/CineForge-Studio.apk
 
-echo "APK gerado com sucesso dentro de android/app/build/outputs/apk/"
+echo "APK gerado com sucesso em APK/CineForge-Studio.apk"

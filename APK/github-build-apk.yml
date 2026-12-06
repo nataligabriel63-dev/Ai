@@ -3,7 +3,7 @@ name: Build CineForge Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
 
 jobs:
   build-apk:
@@ -28,22 +28,24 @@ jobs:
 
       - name: Install dependencies & build web bundle
         run: |
-          npm ci
+          npm install
           npm run build
 
-      - name: Add & Sync Capacitor Android
+      - name: Configure & Build Capacitor Android APK
         run: |
-          cp APK/capacitor.config.json ./capacitor.config.json
-          npx --yes @capacitor/cli add android
-          npx --yes @capacitor/cli sync android
-
-      - name: Build Debug APK
-        run: |
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          node -e 'const fs=require("fs"); const cfg=JSON.parse(fs.readFileSync("APK/capacitor.config.json","utf8")); cfg.webDir="dist"; fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg,null,2));'
+          npx cap add android
+          npx cap sync android
           cd android
           ./gradlew assembleDebug
+
+      - name: Prepare APK file
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk APK/CineForge-Studio.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: CineForge-Studio-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: APK/CineForge-Studio.apk
