@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -36,6 +39,9 @@ jobs:
           npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
           node -e 'const fs=require("fs"); const cfg=JSON.parse(fs.readFileSync("APK/capacitor.config.json","utf8")); cfg.webDir="dist"; fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg,null,2));'
           npx cap add android
+          mkdir -p assets
+          cp public/pwa-512x512.png assets/icon.png
+          npx --yes @capacitor/assets generate --android || true
           npx cap sync android
           cd android
           ./gradlew assembleDebug
@@ -49,3 +55,15 @@ jobs:
         with:
           name: CineForge-Studio-APK
           path: APK/CineForge-Studio.apk
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0-apk >/dev/null 2>&1; then
+            gh release upload v1.0-apk APK/CineForge-Studio.apk --clobber
+          else
+            gh release create v1.0-apk APK/CineForge-Studio.apk \
+              --title "CineForge Studio APK" \
+              --notes "Baixe o arquivo CineForge-Studio.apk abaixo para instalar diretamente no Android."
+          fi
